@@ -24,6 +24,10 @@ updates:
           - "faiss-cpu"
           - "spacy"
           - "presidio-*"
+    ignore:
+      # sentence-transformers stays on 5.x (CHANGELOG, 1.0.0-rc.18).
+      - dependency-name: "sentence-transformers"
+        update-types: ["version-update:semver-major"]
 
   # Actions are SHA-pinned; Dependabot updates the SHA and the version comment.
   - package-ecosystem: "github-actions"

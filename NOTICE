@@ -24,9 +24,8 @@ That position:
   - Permissive licenses (Apache-2.0, MIT, BSD, ISC, PSF, Zlib, CC0 and
     similar) make up almost all of it.
   - LGPL-3.0: PyGithub and python-gitlab, described in the next section.
-  - MPL-2.0 (file-level copyleft): certifi, tqdm, and orjson (orjson is
-    Apache-2.0 OR MIT with MPL-2.0 files). They are installed as unmodified
-    upstream distributions from PyPI, where their source is published; MPL-2.0
+  - MPL-2.0 (file-level copyleft): certifi and tqdm. They are
+    installed as unmodified upstream distributions from PyPI, where their source is published; MPL-2.0
     obligations attach only to modified MPL-covered files, and none are
     modified.
 

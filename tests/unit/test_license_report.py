@@ -40,7 +40,7 @@ def test_families_are_read_from_expression_classifier_then_text(
         ("numpy", {"BSD-3-Clause", "CC0-1.0", "Zlib"}, True),
         ("PyGithub", {"LGPL-3.0"}, True),
         ("certifi", {"MPL-2.0"}, True),
-        ("orjson", {"Apache-2.0", "MIT", "MPL-2.0"}, True),
+        ("certifi", {"Apache-2.0", "MIT", "MPL-2.0"}, True),
         # Copyleft outside the named exceptions is refused, even beside a
         # permissive option, because OR and AND are not told apart.
         ("some-lib", {"LGPL-3.0"}, False),

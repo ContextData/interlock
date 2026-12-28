@@ -6,7 +6,7 @@ earlier history, pull requests and reviews remain private. The release
 candidates below were built and published from there, and this file is their
 record. Entries are grouped by the release that first shipped them.
 
-## 1.0.0-rc.19 - 2026-10-30
+## 1.0.0-rc.19 - 2026-12-28
 
 Console user management: administrators add, edit, reset, disable and delete
 console users from the console, with Administrator, Read-write, Read-only and
@@ -31,19 +31,27 @@ Custom types, plus dependency security updates.
 
 - Dependency updates for advisories published since rc.18. In the published
   image: `aiohttp` 3.14.5 (eight advisories, including CVE-2026-111063 to
-  CVE-2026-111066 and CVE-2026-111748 to CVE-2026-111750), `authlib` 1.9.1 (six,
+  CVE-2026-111066 and CVE-2026-111748 to CVE-2026-111750), `authlib` 1.9.12 (six,
   including CVE-2026-96760 and CVE-2026-114615 to CVE-2026-114618, used to
-  verify OIDC tokens), `certifi` 2026.10.23 (PYSEC-2026-4320), `filelock` 4.2.4
-  (CVE-2026-112907, CVE-2026-112913, CVE-2026-112940), `gitpython` 3.2.1
-  (CVE-2026-110855 to CVE-2026-110859, CVE-2026-114145), `opentelemetry-api`
-  1.45.1 (CVE-2026-114603) and `setuptools` 84.2.1 (GHSA-xmj3-9gf7-h52w).
-  Outside it: `pillow` 13.0.0 (the worker and ML extras), `pymongo` 4.19.0
-  (CVE-2026-106435) and `dnspython` 2.9.0 (CVE-2026-114605) in the
+  verify OIDC tokens), `certifi` 2026.10.23 (PYSEC-2026-4320), `filelock` 4.7.0
+  (CVE-2026-112907, CVE-2026-112913, CVE-2026-112940, and thirty more
+  published in December 2026 and fixed in 4.3.0), `zeep` 5.0.0
+  (CVE-2026-150361), `opentelemetry-api` 1.45.2 (CVE-2026-114603) and `setuptools` 84.2.1 (GHSA-xmj3-9gf7-h52w).
+  Outside it: `transformers` 5.27.1 in the `ml` extra (CVE-2026-145808),
+  `pymongo` 4.19.0 (CVE-2026-106435) and `dnspython` 2.9.2 (CVE-2026-114605) in the
   `connectors-tier2` extra, and `black` 26.10.1 (CVE-2026-114134) in dev
   tooling. The docs site build moves to `vite` 8.3.5, `undici` 8.12.3, `zod` 4.6.7,
   `source-map-js` 1.2.2, `http-cache-semantics` 4.3.0 (GHSA-ch52-4w7c-c8xp)
-  and `postcss-selector-parser` 6.1.5 (GHSA-rj75-hqrm-r3gf). `pip-audit` and
-  `npm audit` both report no known vulnerabilities.
+  and `postcss-selector-parser` 6.1.6 (GHSA-rj75-hqrm-r3gf,
+  GHSA-67xj-gfww-g738), with fixed `semver`, `parse5`, `domutils` and
+  `css-what`. `pip-audit` and `npm audit` both report no known
+  vulnerabilities.
+- `dlt` and `python-pptx` are no longer dependencies; no InterLock code
+  imported either. `dlt` brought `orjson`, `semver`, `gitpython` and others
+  into the published image, and every `orjson` release to 3.13.0 has three
+  advisories with no fix (CVE-2026-111182, CVE-2026-111189, CVE-2026-120506).
+  `python-pptx` brought `pillow`, whose latest release has one
+  (CVE-2026-137940), into the worker's `ingestion` extra.
 - `joserfc` 1.7.7 (CVE-2026-119284), in the published image, used by
   `authlib` to verify OIDC tokens for agents and console SSO.
 - `pyasn1` 0.6.5 (CVE-2026-119194, CVE-2026-119195, CVE-2026-119196,
@@ -61,11 +69,15 @@ Custom types, plus dependency security updates.
 ### Changed
 
 - Dependency updates: `requests` 2.34.2, `websockets` 17.4, `dnspython` 2.9.2,
-  `soupsieve` 4.1.3, `humanize` 4.17.0, `oauthlib` 4.0.1, and in the `ml`
-  extra `transformers` 5.24.1 and spaCy 3.8.18; `playwright` 1.65.2 for the
-  browser tests. torch stays on 2.14.1 and faiss-cpu on 1.15.1: torch 2.15.0
-  aborts the embedding tests on Apple silicon, and faiss-cpu 1.16.0 has no
-  wheel for macOS 14. sentence-transformers stays on 5.x.
+  `soupsieve` 4.1.3, `oauthlib` 4.0.1, `platformdirs` 4.14.8, faiss-cpu
+  1.16.1, spaCy 3.8.21, Presidio 2.2.366 and about twenty patch releases;
+  torch 2.15.0 in the `ml` extra, and `playwright` 1.65.2 for the browser
+  tests. sentence-transformers stays on 5.x. faiss-cpu 1.16 has no macOS 14
+  wheel, so installing the `vector` extra on a Mac now needs macOS 15.
+- The docs site builds with astro 7.5.3 and Starlight 0.43.2, and the CI and
+  release workflows use current releases of the `checkout`,
+  `upload-artifact`, `setup-terraform`, `setup-helm`, `cosign-installer` and
+  Docker actions.
 
 ## 1.0.0-rc.18 - 2026-10-06
 
