@@ -47,7 +47,6 @@ NAMED_EXCEPTIONS = {
     "python-gitlab": "LGPL-3.0",
     "certifi": "MPL-2.0",
     "tqdm": "MPL-2.0",
-    "orjson": "MPL-2.0",
 }
 
 _CLASSIFIERS = {

@@ -340,17 +340,16 @@ def test_supply_chain_cve_remediation_is_documented_and_pinned() -> None:
 
     for pinned_package in (
         "aiohttp==3.14.5",
-        "authlib==1.9.1",
+        "authlib==1.9.12",
         "cryptography==50.0.2",
-        "dlt==1.29.0",
         "joserfc==1.7.7",
-        "msgpack==1.2.3",
+        "msgpack==1.2.4",
         "pydantic-settings==2.14.2",
         "pyjwt==2.15.1",
-        "python-multipart==0.0.32",
+        "python-multipart==0.0.37",
         "setuptools==84.2.1",
         "starlette==1.3.1",
-        "urllib3==2.8.0",
+        "urllib3==2.8.1",
     ):
         assert pinned_package in requirements
 
@@ -359,6 +358,9 @@ def test_supply_chain_cve_remediation_is_documented_and_pinned() -> None:
     assert "pillow==" not in requirements
     assert "soupsieve==" not in requirements
     assert "torch==" not in requirements
+    # Every orjson release to 3.13.0 is affected by three advisories with no
+    # fix. Only dlt pulled it in, and nothing imported dlt.
+    assert "orjson==" not in requirements
     assert (
         "production-worker = "
         '["interlock-runtime[pii,vector,ingestion,otel,connectors-tier1,connectors-repo,'
@@ -378,10 +380,10 @@ def test_supply_chain_cve_remediation_is_documented_and_pinned() -> None:
         # snowflake is the only one of the three that reaches a shipped image;
         # transformers belongs to the ml extra and pip is dev tooling, neither
         # of which appears in requirements-production.txt.
-        '"transformers>=5.10.0,<6.0"',
+        '"transformers>=5.25.0,<6.0"',
         '"snowflake-connector-python>=4.7.1,<5.0"',
-        '"dlt>=1.27.2,<2.0"',
         '"aiohttp>=3.14.4"',
+        '"filelock>=4.3.0"',
         '"httplib2>=0.32.0"',
         '"joserfc>=1.7.6"',
         '"oauthlib>=4.0.0"',
@@ -393,7 +395,7 @@ def test_supply_chain_cve_remediation_is_documented_and_pinned() -> None:
         '"setuptools>=84.1.0"',
         '"soupsieve>=2.8.4"',
         '"urllib3>=2.8.0,<3.0"',
-        '"zeep>=4.3.3"',
+        '"zeep>=5.0.0"',
     ):
         assert constraint in pyproject
 

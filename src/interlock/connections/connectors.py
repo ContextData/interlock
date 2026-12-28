@@ -6049,8 +6049,8 @@ CONNECTOR_DEFINITIONS: dict[str, ConnectorDefinition] = {
         source_type="saas",
         family="saas",
         status="native",
-        description="Zendesk ticket/help-center connector using httpx for runtime and dlt for ingestion acceleration.",
-        oss_libraries=("httpx", "dlt"),
+        description="Zendesk ticket/help-center connector using httpx.",
+        oss_libraries=("httpx",),
         credential_fields=(
             "base_url",
             "subdomain",
@@ -6153,7 +6153,7 @@ CONNECTOR_DEFINITIONS: dict[str, ConnectorDefinition] = {
         family="collaboration",
         status="native",
         description="Slack discovery connector using slack-sdk with read-only MVP scope.",
-        oss_libraries=("slack-sdk", "dlt"),
+        oss_libraries=("slack-sdk",),
         credential_fields=(
             "workspace",
             "bot_token",
@@ -6225,7 +6225,7 @@ CONNECTOR_DEFINITIONS: dict[str, ConnectorDefinition] = {
         family="repo",
         status="native",
         description="GitHub/GitHub Enterprise connector using PyGithub and httpx fallbacks.",
-        oss_libraries=("PyGithub", "httpx", "dlt"),
+        oss_libraries=("PyGithub", "httpx"),
         credential_fields=(
             "base_url",
             "org",
