@@ -70,7 +70,7 @@ def test_release_workflow_attests_signs_and_packages_immutable_artifacts() -> No
     assert "sbom-path:" in body
     assert "push-to-registry: true" in body
     assert "sigstore/cosign-installer@" in body
-    assert "# v4.1.2" in body
+    assert "# v4.1.4" in body
     assert "cosign sign --yes" in body
     assert "helm package" in body
     assert "helm push" in body
